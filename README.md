@@ -21,6 +21,12 @@
 | 电机白线、黄线 | RS485 B、A |
 | 电机红线 | 动力电源正极；用户确认当前使用 16.5 V 电池，经 PH2.0 线缆连接 |
 
+## 接线图
+
+![STM32F103C8T6、RS485 模块、M6 电机与 16.5 V 电池接线图](docs/images/m6_wiring.svg)
+
+可下载 [draw.io 可编辑源文件](docs/diagrams/m6_wiring.drawio)。
+
 串口基线为 38400 bps、8N1、半双工，电机 ID 1。该接线与参数来自用户交接记录。详情及型号协议差异见 [协议证据](docs/protocol_evidence.md)。
 
 ## 自动调试
