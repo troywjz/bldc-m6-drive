@@ -10,24 +10,27 @@
 
 硬件资料索引见 [hardware](hardware/README.md)。
 
-## 接线与串口
-
-| 信号 | 连接 |
-|---|---|
-| PA9 / USART1_TX | RS485 模块 DI（R） |
-| PA10 / USART1_RX | RS485 模块 RO（T） |
-| PA8 | 模块 `/RE` 与 DE 共接；高电平发送、低电平接收 |
-| 3.3 V、GND | 模块 V、G；电机黑线与控制地共地 |
-| 电机白线、黄线 | RS485 B、A |
-| 电机红线 | 动力电源正极；用户确认当前使用 16.5 V 电池，经 PH2.0 线缆连接 |
-
 ## 接线图
 
-![STM32F103C8T6、RS485 模块、M6 电机与 16.5 V 电池接线图](docs/images/m6_wiring.svg)
+![STM32F103C8T6 开发板通过 SP3485 连接 M6 四线电机，电池单独供电并共地](docs/images/m6_wiring.svg)
 
-可下载 [draw.io 可编辑源文件](docs/diagrams/m6_wiring.drawio)。
+[查看大图](docs/images/m6_wiring.svg) · [下载可编辑的 draw.io 源文件](docs/diagrams/m6_wiring.drawio)
 
-串口基线为 38400 bps、8N1、半双工，电机 ID 1。该接线与参数来自用户交接记录。详情及型号协议差异见 [协议证据](docs/protocol_evidence.md)。
+开发板单独供电，模块 V 接开发板 3V3。**电池正极只接电机红线**。电池负极、电机黑线、模块 G 和开发板 GND 接在一起。图中按功能排列端子，实际接线请看模块丝印。
+
+| 从哪里接 | 接到哪里 | 用途 |
+|---|---|---|
+| STM32 PA9 / USART1_TX | 模块 R（DI） | 发送 |
+| STM32 PA10 / USART1_RX | 模块 T（RO） | 接收 |
+| STM32 PA8 | 模块 EN（DE 与 /RE 共接） | 高电平发送，低电平接收 |
+| STM32 3V3 | 模块 V | 逻辑供电 |
+| STM32 GND | 模块 G | 公共地 |
+| 电机黄线 | 模块 A | RS485 A |
+| 电机白线 | 模块 B | RS485 B |
+| 电机红线 | 电池正极（本次实测 16.5 V） | 动力供电 |
+| 电机黑线 | 电池负极，与模块 G、开发板 GND 共地 | 动力回路 |
+
+USART1 使用 38400 bps、8N1、半双工，电机 ID 为 1。详见[协议与实测记录](docs/protocol_evidence.md)。
 
 ## 自动调试
 

@@ -1,1 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960"><defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="context-stroke"/></marker><style>text{font-family:"Microsoft YaHei",Arial,sans-serif;fill:#102a43}.title{font-size:30px;font-weight:700}.sub{font-size:17px;fill:#52606d}.box{stroke-width:2;rx:18}.body{font-size:19px}.small{font-size:16px}.line{fill:none;stroke-width:4;marker-end:url(#arrow)}.wire{font-size:15px;font-weight:600}</style></defs><rect width="1440" height="960" fill="#fff"/><text x="60" y="65" class="title">M6 无刷电机驱动接线图</text><text x="60" y="105" class="sub">RS485 半双工 · 38400 bps · 8N1 · 电机 ID 1</text><rect x="60" y="270" width="210" height="150" class="box" fill="#fff7ed" stroke="#f97316"/><text x="165" y="310" text-anchor="middle" class="body"><tspan x="165">16.5 V 电池</tspan><tspan x="165" dy="34">正极 (+)</tspan><tspan x="165" dy="34">负极 (−)</tspan></text><rect x="350" y="245" width="270" height="190" class="box" fill="#eff6ff" stroke="#2563eb"/><text x="485" y="300" text-anchor="middle" class="body"><tspan x="485">STM32F103C8T6</tspan><tspan x="485" dy="32">开发板</tspan></text><text x="375" y="365" class="small"><tspan x="375">PA9  USART1_TX</tspan><tspan x="375" dy="25">PA10 USART1_RX</tspan><tspan x="375" dy="25">PA8  RS485_EN</tspan></text><rect x="730" y="270" width="270" height="160" class="box" fill="#ecfdf5" stroke="#10b981"/><text x="865" y="310" text-anchor="middle" class="body"><tspan x="865">TTL ⇄ RS485 模块</tspan><tspan x="865" dy="30">SP3485 · 手动方向控制</tspan></text><text x="750" y="375" class="small"><tspan x="750">R=DI   T=RO   EN=DE+/RE</tspan><tspan x="750" dy="25">V=3.3 V   G=GND</tspan></text><rect x="1110" y="270" width="270" height="155" class="box" fill="#eef2ff" stroke="#6366f1"/><text x="1245" y="315" text-anchor="middle" class="body"><tspan x="1245">M6 无刷轮毂电机</tspan><tspan x="1245" dy="32">四线接口</tspan></text><text x="1110" y="465" class="small" fill="#b91c1c">红线 · 电源正极</text><text x="1110" y="495" class="small">黑线 · 电源负极/GND</text><text x="1110" y="525" class="small" fill="#64748b">白线 · RS485 B</text><text x="1110" y="555" class="small" fill="#a16207">黄线 · RS485 A</text><path d="M620 290H730" class="line" stroke="#2563eb"/><text x="630" y="280" class="wire">PA9 → R/DI</text><path d="M730 345H620" class="line" stroke="#0891b2"/><text x="630" y="370" class="wire">T/RO → PA10</text><path d="M620 410H685V250H850V270" class="line" stroke="#7c3aed"/><text x="660" y="238" class="wire">PA8 → EN</text><path d="M620 430H700V450H850V430" class="line" stroke="#f59e0b"/><text x="730" y="472" class="wire">3V3 → V</text><path d="M1000 320H1110" class="line" stroke="#eab308"/><text x="1010" y="307" class="wire">A → 黄线</text><path d="M1000 390H1110" class="line" stroke="#64748b"/><text x="1010" y="382" class="wire">B → 白线</text><path d="M270 292H300V170H1240V270" class="line" stroke="#dc2626"/><text x="700" y="282" class="wire">电池正极 → 电机红线</text><path d="M270 395H310V670H1080V405H1110" class="line" stroke="#111827"/><text x="700" y="420" class="wire">电池负极 → 电机黑线</text><path d="M165 420V640H485V435" fill="none" stroke="#111827" stroke-width="3" stroke-dasharray="9 7"/><text x="190" y="620" class="wire">电池负极、开发板 GND、模块 G、电机黑线共地</text><rect x="60" y="700" width="1320" height="100" class="box" fill="#fffbeb" stroke="#f59e0b"/><text x="85" y="740" class="small"><tspan x="85">逻辑电源来自开发板 3.3 V。电池只接电机红、黑动力线，不接开发板或 RS485 模块 V 引脚。</tspan><tspan x="85" dy="28">PA8 高电平发送，发送完成后拉低进入接收。按用户实际接线，电机白线接 B、黄线接 A。</tspan></text><text x="60" y="850" class="sub">开发板 PA9/PA10 ↔ RS485 模块 R/T；模块 A/B ↔ 电机黄/白；电池 16.5 V 仅供电机。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="710" viewBox="0 0 1080 710" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif"><rect width="1080" height="710" fill="white"/><rect x="26" y="28" width="256" height="386" fill="#FFFFFF" stroke="#BFCFD9" stroke-width="2"/>
+<rect x="26" y="28" width="256" height="56" fill="#152F47" stroke="none" stroke-width="2"/>
+<text x="154" y="63.35" fill="#FFFFFF" font-size="21" font-weight="700">STM32F103C8T6</text>
+<rect x="428" y="28" width="236" height="386" fill="#FFFFFF" stroke="#BFCFD9" stroke-width="2"/>
+<rect x="428" y="28" width="236" height="56" fill="#00796F" stroke="none" stroke-width="2"/>
+<text x="546" y="63.35" fill="#FFFFFF" font-size="21" font-weight="700">TTL 转 RS485</text>
+<rect x="798" y="28" width="256" height="386" fill="#FFFFFF" stroke="#BFCFD9" stroke-width="2"/>
+<rect x="798" y="28" width="256" height="56" fill="#152F47" stroke="none" stroke-width="2"/>
+<text x="926" y="63.35" fill="#FFFFFF" font-size="21" font-weight="700">M6 轮毂电机</text>
+<text x="154" y="113.95" fill="#536C81" font-size="17" font-weight="400">开发板 · USART1</text>
+<text x="546" y="113.95" fill="#536C81" font-size="17" font-weight="400">SP3485 · 手动收发</text>
+<text x="926" y="113.95" fill="#536C81" font-size="17" font-weight="400">四线接口</text>
+<text x="97" y="162.65" fill="#536C81" font-size="19" font-weight="400">TX</text>
+<text x="212" y="163.7" fill="#176CC1" font-size="22" font-weight="700">PA9</text>
+<text x="464.5" y="163.7" fill="#176CC1" font-size="22" font-weight="700">R</text>
+<text x="543" y="162.3" fill="#152F47" font-size="18" font-weight="400">DI</text>
+<circle cx="282" cy="156" r="6" fill="#176CC1"/>
+<circle cx="428" cy="156" r="6" fill="#176CC1"/>
+<path stroke="#176CC1" stroke-width="4" d="M282 156 L428 156"/>
+<text x="355" y="141.6" fill="#176CC1" font-size="16" font-weight="700">发送 →</text>
+<text x="97" y="218.65" fill="#536C81" font-size="19" font-weight="400">RX</text>
+<text x="212" y="219.7" fill="#00796F" font-size="22" font-weight="700">PA10</text>
+<text x="464.5" y="219.7" fill="#00796F" font-size="22" font-weight="700">T</text>
+<text x="543" y="218.3" fill="#152F47" font-size="18" font-weight="400">RO</text>
+<circle cx="282" cy="212" r="6" fill="#00796F"/>
+<circle cx="428" cy="212" r="6" fill="#00796F"/>
+<path stroke="#00796F" stroke-width="4" d="M282 212 L428 212"/>
+<text x="355" y="197.6" fill="#00796F" font-size="16" font-weight="700">← 接收</text>
+<text x="97" y="274.65" fill="#536C81" font-size="19" font-weight="400">方向</text>
+<text x="212" y="275.7" fill="#7952BB" font-size="22" font-weight="700">PA8</text>
+<text x="464.5" y="275.7" fill="#7952BB" font-size="22" font-weight="700">EN</text>
+<text x="543" y="274.3" fill="#152F47" font-size="18" font-weight="400">DE + /RE</text>
+<circle cx="282" cy="268" r="6" fill="#7952BB"/>
+<circle cx="428" cy="268" r="6" fill="#7952BB"/>
+<path stroke="#7952BB" stroke-width="4" d="M282 268 L428 268"/>
+<text x="355" y="253.6" fill="#7952BB" font-size="16" font-weight="700">方向 →</text>
+<text x="97" y="330.65" fill="#536C81" font-size="19" font-weight="400">电源</text>
+<text x="212" y="331.7" fill="#CA3636" font-size="22" font-weight="700">3V3</text>
+<text x="464.5" y="331.7" fill="#CA3636" font-size="22" font-weight="700">V</text>
+<text x="543" y="330.3" fill="#152F47" font-size="18" font-weight="400">3.3 V</text>
+<circle cx="282" cy="324" r="6" fill="#CA3636"/>
+<circle cx="428" cy="324" r="6" fill="#CA3636"/>
+<path stroke="#CA3636" stroke-width="4" d="M282 324 L428 324"/>
+<text x="355" y="309.6" fill="#CA3636" font-size="16" font-weight="700">供电 →</text>
+<text x="97" y="386.65" fill="#536C81" font-size="19" font-weight="400">地</text>
+<text x="212" y="387.7" fill="#243647" font-size="22" font-weight="700">GND</text>
+<text x="464.5" y="387.7" fill="#243647" font-size="22" font-weight="700">G</text>
+<text x="543" y="386.3" fill="#152F47" font-size="18" font-weight="400">GND</text>
+<circle cx="282" cy="380" r="6" fill="#243647"/>
+<circle cx="428" cy="380" r="6" fill="#243647"/>
+<circle cx="355" cy="380" r="6" fill="#243647"/>
+<path stroke="#243647" stroke-width="4" d="M282 380 L355 380"/>
+<path stroke="#243647" stroke-width="4" d="M355 380 L428 380"/>
+<text x="355" y="365.6" fill="#243647" font-size="16" font-weight="700">共地</text>
+<text x="627" y="164.05" fill="#152F47" font-size="23" font-weight="700">A</text>
+<circle cx="664" cy="156" r="6" fill="#CB9000"/>
+<circle cx="798" cy="156" r="6" fill="#CB9000"/>
+<path stroke="#CB9000" stroke-width="5" d="M664 156 L798 156"/>
+<text x="926" y="163.35" fill="#152F47" font-size="21" font-weight="700">黄线    RS485 A</text>
+<text x="627" y="220.05" fill="#152F47" font-size="23" font-weight="700">B</text>
+<circle cx="664" cy="212" r="6" fill="#748698"/>
+<circle cx="798" cy="212" r="6" fill="#748698"/>
+<path stroke="#748698" stroke-width="5" d="M664 212 L798 212"/>
+<text x="926" y="219.35" fill="#152F47" font-size="21" font-weight="700">白线    RS485 B</text>
+<rect x="820" y="256" width="212" height="2" fill="#DBE4EA" stroke="none" stroke-width="2"/>
+<text x="926" y="304.3" fill="#536C81" font-size="18" font-weight="400">电机动力线</text>
+<rect x="798" y="572" width="256" height="112" fill="#FFFFFF" stroke="#BFCFD9" stroke-width="2"/>
+<rect x="798" y="628" width="256" height="56" fill="#152F47" stroke="none" stroke-width="2"/>
+<text x="926" y="663.35" fill="#FFFFFF" font-size="21" font-weight="700">16.5 V 电池</text>
+<text x="862" y="375.35" fill="#243647" font-size="21" font-weight="700">黑线  −</text>
+<circle cx="862" cy="414" r="6" fill="#243647"/>
+<circle cx="862" cy="572" r="6" fill="#243647"/>
+<text x="862" y="607" fill="#243647" font-size="20" font-weight="700">负极  −</text>
+<text x="990" y="375.35" fill="#CA3636" font-size="21" font-weight="700">红线  +</text>
+<circle cx="990" cy="414" r="6" fill="#CA3636"/>
+<circle cx="990" cy="572" r="6" fill="#CA3636"/>
+<text x="990" y="607" fill="#CA3636" font-size="20" font-weight="700">正极  +</text>
+<path stroke="#CA3636" stroke-width="5" d="M990 414 L990 572"/>
+<circle cx="862" cy="494" r="7" fill="#243647"/>
+<path stroke="#243647" stroke-width="5" d="M862 414 L862 494"/>
+<path stroke="#243647" stroke-width="5" d="M862 494 L862 572"/>
+<circle cx="355" cy="494" r="2" fill="#243647"/>
+<path stroke="#243647" stroke-width="4" d="M355 380 L355 494"/>
+<path stroke="#243647" stroke-width="4" d="M355 494 L862 494"/>
+<text x="608" y="477.65" fill="#243647" font-size="19" font-weight="700">公共地  ·  GND 与电池负极相连</text>
+<rect x="26" y="548" width="704" height="136" fill="#EFF5FA" stroke="none" stroke-width="2"/>
+<text x="378" y="589.35" fill="#152F47" font-size="21" font-weight="700">开发板单独供电，3V3 接模块 V。</text>
+<text x="378" y="626.65" fill="#CA3636" font-size="19" font-weight="700">电池正极只接电机红线，切勿接入开发板或模块 V。</text>
+<text x="378" y="662.95" fill="#435E72" font-size="17" font-weight="400">按引脚丝印接线，图中端子顺序仅表示连接关系。</text></svg>
