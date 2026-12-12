@@ -1,0 +1,4 @@
+PCB fabrication notes
+
+The supplied archive contains the board fabrication outputs. Check layer mapping and board dimensions in your fabrication service before ordering.
+Original vendor order instructions: https://prodocs.lceda.cn/cn/pcb/order-order-pcb/index.html
